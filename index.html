@@ -7,26 +7,25 @@
 <style>
 :root{--bg:#f0f3f7;--panel:#fff;--panel2:#f7f9fc;--line:#dde4ee;--text:#1b2a3a;--muted:#7a8a9c;--cyan:#1f8fa8;--gold:#c08a1e;--green:#2e8b57;--red:#c0392b;--blue:#2c6cb0;--shadow:0 1px 4px rgba(20,40,60,.08)}
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Microsoft Yahei",sans-serif;overflow:hidden}
 body.dark{--bg:#0f1620;--panel:#18222f;--panel2:#121a24;--line:#283544;--text:#e8eef5;--muted:#8a9aad;--cyan:#4fb8cc;--gold:#e6b84a;--green:#5fc48a;--red:#ef6a6a;--blue:#6aa8e0;--shadow:0 1px 4px rgba(0,0,0,.4)}
-#app{display:grid;grid-template-rows:56px 1fr;grid-template-columns:190px 1fr;height:100vh;grid-template-areas:"top top" "nav main";transition:grid-template-columns .2s}
-.topbar{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:10;overflow-x:auto;overflow-y:hidden}
+#app{display:grid;grid-template-rows:56px 1fr;grid-template-columns:190px 1fr;height:100vh;grid-template-areas:"top top" "nav main";transition:grid-template-columns .2s;overflow:hidden}
+.topbar{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:50;overflow-x:auto;overflow-y:hidden;position:relative;flex-shrink:0}
 .topbar .logo{font-size:16px;font-weight:800;color:var(--cyan);white-space:nowrap}
 .topbar .stat{display:flex;flex-direction:column;line-height:1.1;min-width:78px;flex-shrink:0}
 .topbar .stat small{font-size:10px;color:var(--muted)}
 .topbar .stat b{font-size:14px}
 .topbar .spacer{flex:1;min-width:4px}
 .topbar button{padding:6px 10px;font-size:12px;flex-shrink:0}
-.sidebar{grid-area:nav;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:8px}
+.sidebar{grid-area:nav;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:8px;z-index:40}
 .sidebar button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;margin-bottom:4px;border:1px solid transparent;background:transparent;border-radius:8px;font-size:13px;color:var(--text);cursor:pointer}
 .sidebar button:hover{background:var(--panel2)}
 .sidebar button.active{background:var(--panel2);border-color:var(--cyan);color:var(--cyan);font-weight:700}
 .sidebar .sep{height:1px;background:var(--line);margin:8px 4px}
-.main{grid-area:main;overflow-y:auto;padding:14px}
-/* 竖屏模式 */
+.main{grid-area:main;overflow-y:auto;padding:14px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 body.portrait #app{grid-template-rows:56px 1fr;grid-template-columns:1fr;grid-template-areas:"top" "main"}
-body.portrait .sidebar{position:fixed;left:0;top:56px;bottom:0;width:190px;z-index:30;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 18px rgba(0,0,0,.12)}
+body.portrait .sidebar{position:fixed;left:0;top:56px;bottom:0;width:190px;z-index:45;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 18px rgba(0,0,0,.12)}
 body.portrait .sidebar.open{transform:translateX(0)}
 body.portrait .main{padding:10px;padding-bottom:64px}
 body.portrait .grid{grid-template-columns:1fr}
@@ -43,9 +42,8 @@ body.portrait .map{height:340px}
 body.portrait .setup-wrap{padding:10px}
 body.portrait table{font-size:11px}
 body.portrait th,body.portrait td{padding:5px 4px}
-#sidebarMask{display:none;position:fixed;inset:0;top:56px;background:rgba(20,35,50,.35);z-index:25}
+#sidebarMask{display:none;position:fixed;inset:0;top:56px;background:rgba(20,35,50,.35);z-index:42}
 body.portrait #sidebarMask.show{display:block}
-/* 横屏模式 */
 body.landscape .topbar .stat{min-width:82px}
 body.landscape .topbar .stat:not(.show){display:none}
 body.landscape .topbar .stat.show{display:flex}
@@ -131,7 +129,7 @@ body.dark .badge{background:#3a2f1a;border-color:#6a5a2a;color:#e6cc8a}
 .modal-box p{color:var(--muted);font-size:13px;margin:8px 0}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .pager{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px}
-@media(max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:56px 1fr;grid-template-areas:"top" "main"}.sidebar{position:fixed;left:0;top:56px;bottom:0;width:170px;z-index:30;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.main{padding:10px}.grid{grid-template-columns:1fr}.span3,.span4,.span6,.span8,.span12{grid-column:span 1}.scroll{max-height:320px}.log{height:200px}.map{height:320px}.topbar .stat{display:none}.topbar .stat.show{display:flex}}
+@media(max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:56px 1fr;grid-template-areas:"top" "main"}.sidebar{position:fixed;left:0;top:56px;bottom:0;width:170px;z-index:45;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.main{padding:10px}.grid{grid-template-columns:1fr}.span3,.span4,.span6,.span8,.span12{grid-column:span 1}.scroll{max-height:320px}.log{height:200px}.map{height:320px}.topbar .stat{display:none}.topbar .stat.show{display:flex}}
 #menuBtn{display:none}
 @media(max-width:900px){#menuBtn{display:inline-block}}
 body.portrait #menuBtn{display:inline-block}
@@ -179,7 +177,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
 .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:8px}
 .mini{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:11px}
 .mini b{display:block;font-size:14px;color:var(--text)}
-/* 公交车采购界面 */
 .buy-list{display:flex;flex-direction:column;gap:16px;max-width:720px;margin:0 auto}
 .buy-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
 .buy-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
@@ -245,7 +242,7 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
     <button onclick="showTour()">❓ 新手引导</button>
     <button onclick="showShortcuts()">⌨ 快捷键</button>
   </div>
-  <div class="main">
+  <div class="main" id="mainScroll">
     <div id="setup" class="setup-wrap">
       <h2>选择年代与挑战</h2>
       <div class="grid">
@@ -255,7 +252,7 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         <div class="span3 mode"><strong>勇士模式 · 2026</strong><small>初始资金 9000 万｜初始车辆 180 台｜成本 ×1.35｜不限车辆上限</small><div class="actions"><button class="primary" onclick="start('warrior')">开始</button></div></div>
         <div class="span3 mode" style="border-color:var(--gold)"><strong>♾ 无限模式</strong><small>资金 100 亿｜车队无上限｜成本 ×1.0｜审计不罚款</small><div class="actions"><button class="primary" style="background:var(--gold)" onclick="start('endless')">开始无限模式</button></div></div>
       </div>
-      <p class="muted" style="margin-top:10px">所有模式均不限制车辆上限。时间表分为「常规」与「早晚高峰」两种模式。支持在游戏内更换模式（原公司将移交毕节交运或破产清算）。新增票价设置、公交车采购预览图等。</p>
+      <p class="muted" style="margin-top:10px">所有模式均不限制车辆上限。时间表分为「常规」与「早晚高峰」两种模式。新手司机初始为半班。支持批量招聘与批量设置上班模式。</p>
       <div style="margin-top:14px;padding:12px;background:var(--panel2);border-radius:10px;border:1px solid var(--line)" id="autoSaveBox">
         <p style="margin:0 0 8px;color:var(--cyan)">📁 检测到自动存档</p>
         <button class="primary" onclick="loadGame('auto')">继续</button>
@@ -264,7 +261,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
     </div>
 
     <div id="game" class="hidden">
-      <!-- 经营总览 -->
       <div id="overview" class="panel">
         <div class="grid">
           <section class="card span12">
@@ -312,7 +308,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 公交车采购 -->
       <div id="purchase" class="panel hidden">
         <div class="grid">
           <section class="card span12">
@@ -323,7 +318,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 车辆车库 -->
       <div id="fleet" class="panel hidden">
         <div class="grid">
           <section class="card span12"><h2>车辆档案</h2>
@@ -338,26 +332,29 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
             <div class="pager" id="fleetPager"></div>
           </section>
           <section class="card span12"><h2>批量操作</h2><div class="batch-box"><div class="actions"><button onclick="batchRetireFiltered()">批量退役</button><button onclick="batchRepair()">批量大修</button><button onclick="batchChangeDepot()">批量停保场</button><button onclick="batchScrapOld()">批量报废超龄(&gt;120天)</button></div></div></section>
-          <section class="card span12"><h2>批量配置</h2><div class="batch-box" id="batchCfgBox"></div></section>
-          <section class="card span12"><h2>单车配置</h2><div id="configBox"></div></section>
+          <section class="card span12"><h2>批量配置（零件全通用）</h2><div class="batch-box" id="batchCfgBox"></div></section>
+          <section class="card span12"><h2>单车配置（零件全通用）</h2><div id="configBox"><p class="muted">点击上方车辆档案中的「配置」按钮打开单车配置。</p></div></section>
         </div>
       </div>
 
-      <!-- 线路与排班 -->
       <div id="lines" class="panel hidden">
         <div class="grid">
-          <section class="card span12" id="linePlannerCard"><h2>🚌 线路配车 <span class="muted" style="font-weight:400">先定总数 → 再选车型构成 → 一次性落车</span></h2>
+          <section class="card span12" id="linePlannerCard">
+            <h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span>🚌 线路配车 <span class="muted" style="font-weight:400">先定总数 → 再选车型构成 → 一次性落车</span></span>
+              <button class="small" onclick="closeLinePlanner()">✕ 关闭配车</button>
+            </h2>
             <div class="plan-summary">
               <div class="plan-kpi">全公司车辆<b id="planAll">0 台</b></div>
               <div class="plan-kpi">已实际挂线<b id="planOn">0 台</b></div>
               <div class="plan-kpi">待分配<b id="planIdle">0 台</b></div>
               <div class="plan-kpi">计划未落车<b class="green" id="planPend">0 台</b></div>
             </div>
-            <div class="plan-steps">
+            <div class="plan-steps" id="planStepsWrap">
               <div class="plan-step active"><div class="plan-step-title"><span class="step-no">1</span>确定总配车数</div>
                 <label>本线目标总台数（含线上已有车辆）</label>
                 <div class="plan-inline"><div><input id="planTotalInput" type="number" min="1" step="1" value="1"></div><button class="primary" onclick="setPlanTotal()">确定总数</button></div>
-                <p class="muted" style="margin:6px 0 0">线上实车 <b id="planLineReal">0</b> 台 ｜ 全公司待分配 <b id="planIdle2">0</b> 台 ｜ 当前状态：<span id="planTotalBadge" class="muted">待确定</span></p>
+                <p class="muted" style="margin:6px 0 0">线上实车 <b id="planLineReal">0</b> 台 ｜ 全公司待分配 <b id="planIdle2">0</b> 台 ｜ 当前状态：<span id="planTotalBadge" class="muted">未选择线路</span></p>
               </div>
               <div class="plan-step disabled" id="planStep2"><div class="plan-step-title"><span class="step-no">2</span>选择车型构成 <span class="muted" style="font-weight:400">（各车型目标台数合计必须等于总数）</span></div><div id="planMixBox"></div></div>
             </div>
@@ -381,11 +378,10 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
             <div class="scroll"><table><thead><tr><th>线路</th><th>类别</th><th>计划配车</th><th>实配车辆</th><th>状态</th><th>载客</th><th>走向</th><th>时间表</th><th>管理员</th><th>操作</th></tr></thead><tbody id="lineBody"></tbody></table></div>
             <div class="notice" style="margin-top:7px">超载时新增车辆边际收益递减（30%折算）。</div>
           </section>
-          <section class="card span12"><h2>发车时间表（常规 / 早晚高峰）</h2><div id="ttBox"></div></section>
+          <section class="card span12"><h2>发车时间表（常规 / 早晚高峰）</h2><div id="ttBox"><p class="muted">请先在线路清单点击「时间表」选择线路。</p></div></section>
         </div>
       </div>
 
-      <!-- 票价设置 -->
       <div id="fare" class="panel hidden">
         <div class="grid">
           <section class="card span4">
@@ -458,7 +454,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 司机 -->
       <div id="drivers" class="panel hidden">
         <div class="grid">
           <section class="card span4"><h2>司机队伍</h2>
@@ -483,13 +478,27 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
               </div>
             </div>
           </section>
-          <section class="card span8"><h2>司机名册</h2>
+          <section class="card span8">
+            <h2>批量招聘与排班</h2>
+            <div class="batch-box">
+              <h3>批量招聘驾驶员（统一为新手 / 半班）</h3>
+              <div class="batch-row">
+                <div><label>招聘人数（1～200）</label><input id="batchHireCount" type="number" min="1" max="200" value="10"></div>
+                <div style="flex:0"><button class="primary" onclick="batchHireDrivers()">批量招聘</button></div>
+              </div>
+              <h3 style="margin-top:10px">批量选择上班模式</h3>
+              <div class="batch-row">
+                <div><label>范围</label><select id="batchModeScope"><option value="all">全部司机</option><option value="新手">仅新手</option><option value="熟练">仅熟练</option><option value="金牌">仅金牌</option></select></div>
+                <div><label>上班模式</label><select id="batchModeSelect">${Object.keys(DRIVER_MODES).map(m=>`<option value="${m}">${m}（¥${DRIVER_MODES[m].toLocaleString()}/月）</option>`).join('')}</select></div>
+                <div style="flex:0"><button class="primary" onclick="batchSetDriverMode()">批量设置</button></div>
+              </div>
+            </div>
+            <h2 style="margin-top:12px">司机名册</h2>
             <div class="scroll"><table><thead><tr><th>姓名</th><th>等级</th><th>上班模式</th><th>月薪</th><th>满意度</th><th>线路</th><th>操作</th></tr></thead><tbody id="driverBody"></tbody></table></div>
           </section>
         </div>
       </div>
 
-      <!-- 管理员 -->
       <div id="managers" class="panel hidden">
         <div class="grid"><section class="card span12"><h2>线路管理员</h2>
           <p class="muted">每条线路可指派1名管理员，月薪 2700～5600 元（按工龄递增），无提成。经验影响线路收入（每10年经验+2%，最高+10%）。</p>
@@ -498,7 +507,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </section></div>
       </div>
 
-      <!-- 停保场 -->
       <div id="depots" class="panel hidden">
         <div class="grid">
           <section class="card span12"><h2>停保场分布</h2><div class="grid" id="depotGrid"></div>
@@ -508,7 +516,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 充电站管理 -->
       <div id="charging" class="panel hidden">
         <div class="grid">
           <section class="card span12"><h2>⚡ 充电站管理（特来电 240kW 超充桩）</h2>
@@ -543,7 +550,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 出租车管理 -->
       <div id="taxi" class="panel hidden">
         <div class="grid">
           <section class="card span4"><h2>🚕 出租车管理</h2>
@@ -571,7 +577,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 银行贷款 -->
       <div id="loan" class="panel hidden">
         <div class="grid">
           <section class="card span12"><h2>🏦 银行贷款</h2>
@@ -591,7 +596,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
         </div>
       </div>
 
-      <!-- 其他面板 -->
       <div id="awards" class="panel hidden"><div class="grid"><section class="card span12"><h2>🏆 评选中心</h2><p class="muted">评选金牌线路、星级司机等，奖励资金与声誉。</p><div class="actions"><button class="primary" onclick="toast('评选功能待扩展')">立即评选</button></div></section></div></div>
       <div id="contracts" class="panel hidden"><div class="grid"><section class="card span12"><h2>📋 合同订单</h2><p class="muted">今日可签合同 1 份。</p></section></div></div>
       <div id="audit" class="panel hidden"><div class="grid"><section class="card span12"><h2>🔍 审计检查</h2><p class="muted">审计不罚款模式下免除罚款。</p></section></div></div>
@@ -607,7 +611,6 @@ body.dark .tier.prem{background:#3a2f1a;color:#e6cc8a;border-color:#6a5a2a}
 </div>
 
 <script>
-/* ========== 基础数据与状态 ========== */
 const MODELS = [
   {name:'中植CDL6720URBEV1', short:'CDL6720URBEV1', price:390000, op:0.9, maint:1, cap:28, brand:'中植', fuel:'EV'},
   {name:'中植CDL6822URBEV1', short:'CDL6822URBEV1', price:450000, op:0.95, maint:1, cap:34, brand:'中植', fuel:'EV'},
@@ -638,41 +641,11 @@ const PARTS = {
 };
 const PART_KEYS = Object.keys(PARTS);
 const TIER_SCORE = {经济:1, 标准:2, 高端:3};
-
-const DRIVER_MODES = {
-  '半班':4500, '二休一':5200, '三休一':6000, '四休一':6900,
-  '五休一':7800, '六休一':8600, '通班':10580
-};
+const DRIVER_MODES = {'半班':4500,'二休一':5200,'三休一':6000,'四休一':6900,'五休一':7800,'六休一':8600,'通班':10580};
 const ADMIN_BASE = 2700, ADMIN_MAX = 5600;
-
-const LINE_CLASSES = [
-  {id:'常规线路', cap:1200}, {id:'乡区班', cap:400}, {id:'城区微循环', cap:600},
-  {id:'快速巴士', cap:800}, {id:'定制公交', cap:300}
-];
+const LINE_CLASSES = [{id:'常规线路',cap:1200},{id:'乡区班',cap:400},{id:'城区微循环',cap:600},{id:'快速巴士',cap:800},{id:'定制公交',cap:300}];
 const LINE_IDS = ['2','3','4','5','6','7','8','9','12','15','18','19','20','21','32','35','37','45','49','50','53','512','1A','1B','10A','10B','11A','11B','12B','15B','16A','16B','V7A','V7B','K3','K4','K5','K7','D1','D2','D3','D4','D5','D6A','D6B','D14'];
-
-const DEFAULT_FARE = {
-  baseFare: 2.0,
-  mode: 'flat',
-  segmentStart: 2.0,
-  segmentKm: 1.0,
-  segmentUnitKm: 5,
-  cardDiscount: 0.9,
-  studentDiscount: 0.5,
-  seniorDiscount: 0.0,
-  scanDiscount: 0.95,
-  cardRatio: 0.35,
-  studentRatio: 0.15,
-  seniorRatio: 0.10,
-  scanRatio: 0.30,
-  cashRatio: 0.10,
-  freeSenior: true,
-  freeChild: true,
-  freeMilitary: true,
-  elasticity: 0.25,
-  publicNotice: false,
-  lastChangeDay: 0
-};
+const DEFAULT_FARE = {baseFare:2.0,mode:'flat',segmentStart:2.0,segmentKm:1.0,segmentUnitKm:5,cardDiscount:0.9,studentDiscount:0.5,seniorDiscount:0.0,scanDiscount:0.95,cardRatio:0.35,studentRatio:0.15,seniorRatio:0.10,scanRatio:0.30,cashRatio:0.10,freeSenior:true,freeChild:true,freeMilitary:true,elasticity:0.25,publicNotice:false,lastChangeDay:0};
 
 let state = null;
 let currentLine = null;
@@ -681,8 +654,8 @@ let fleetPage = 0, fleetFilter = {model:'',brand:'',line:'',sort:'id'};
 let lineSearch = '';
 let autoTimer = null;
 let undoStack = [];
+let currentTab = 'overview';
 
-/* 补丁：各模式初始车辆与资金，且所有模式不限车辆上限 */
 function newState(mode){
   const cfgMap = {
     beginner:{money:20e8, initFleet:250, costMul:0.9, auditFine:false},
@@ -692,7 +665,6 @@ function newState(mode){
     endless:{money:100e8, initFleet:250, costMul:1.0, auditFine:false}
   };
   const cfg = cfgMap[mode] || cfgMap.normal;
-
   const s = {
     mode, money:cfg.money, maxFleet:99999999, costMul:cfg.costMul, auditFine:cfg.auditFine,
     day:1, rep:82, sat:70, autoOps:false, autoRun:false,
@@ -715,72 +687,41 @@ function newState(mode){
   const startModelIdx = 5;
   for(let i=1;i<=cfg.initFleet;i++){
     const m = MODELS[startModelIdx];
-    s.vehicles.push({
-      id:i, plate:genPlate(m.fuel, i), modelIdx:startModelIdx, brand:m.brand, cap:m.cap,
-      line:null, depot:s.depots[i%3].name, parts:{}, durability:99, age:0, insured:false,
-      quality:0, equip:0
-    });
+    s.vehicles.push({id:i, plate:genPlate(m.fuel, i), modelIdx:startModelIdx, brand:m.brand, cap:m.cap, line:null, depot:s.depots[i%3].name, parts:{}, durability:99, age:0, insured:false, quality:0, equip:0});
   }
   const surnames = ['黄','周','吴','徐','孙','马','朱','胡','郭','何','高','林','罗','王','李','张','刘','陈','杨','赵'];
   const given = ['明','杰','辉','东','飞','强','勇','超','斌','刚','峰','华','军','涛','鹏','波','平','龙','伟','磊'];
   for(let i=0;i<50;i++){
-    s.drivers.push({
-      id:Date.now()+i, name:surnames[i%20]+given[(i*3)%20],
-      level: i%10===0?'金牌': i%3===0?'熟练':'新手',
-      mode:'通班', satisfaction:70+Math.floor(Math.random()*18),
-      line:null, years:1+Math.floor(Math.random()*9), baseSalary:DRIVER_MODES['通班']
-    });
+    s.drivers.push({id:Date.now()+i, name:surnames[i%20]+given[(i*3)%20], level:i%10===0?'金牌':i%3===0?'熟练':'新手', mode:'半班', satisfaction:70+Math.floor(Math.random()*18), line:null, years:1+Math.floor(Math.random()*9), baseSalary:DRIVER_MODES['半班']});
   }
   [['张国华','资深',8],['李明','中级',5],['王芳','初级',2]].forEach((x,i)=>{
     s.managers.push({id:i+1, name:x[0], level:x[1], years:x[2], line:null, salary:adminSalary(x[2])});
   });
-  s.log.push({day:1, text:`开启${modeName(mode)}，初始资金${fmtMoney(cfg.money)}，初始车辆${cfg.initFleet}台，司机50人。`});
+  s.log.push({day:1, text:`开启${modeName(mode)}，初始资金${fmtMoney(cfg.money)}，初始车辆${cfg.initFleet}台，司机50人（初始半班）。`});
   return s;
 }
 function modeName(m){return {beginner:'新手模式',normal:'普通模式 · 2019',thunder:'雷霆模式 · 2020',warrior:'勇士模式 · 2026',endless:'无限模式'}[m]||m;}
-function genPlate(fuel, idx){
-  const num = String(10000 + (idx*137)%89999).padStart(5,'0');
-  return '贵F·' + num + (fuel==='EV'?'D':'F');
-}
+function genPlate(fuel, idx){ const num = String(10000 + (idx*137)%89999).padStart(5,'0'); return '贵F·' + num + (fuel==='EV'?'D':'F'); }
 function adminSalary(years){ return Math.min(ADMIN_MAX, ADMIN_BASE + years*250); }
-function fmtMoney(v){
-  if(Math.abs(v)>=1e8) return '¥'+(v/1e8).toFixed(2)+'亿';
-  if(Math.abs(v)>=1e4) return '¥'+(v/1e4).toFixed(1)+'万';
-  return '¥'+Math.round(v).toLocaleString();
-}
-function toast(msg, type){
-  const box = document.getElementById('toast');
-  const el = document.createElement('div');
-  el.className = 'toast-item '+(type||'ok');
-  el.textContent = msg;
-  box.appendChild(el);
-  setTimeout(()=>el.remove(), 3200);
-}
-function log(text){
-  if(!state) return;
-  state.log.push({day:state.day, text});
-  if(state.log.length>200) state.log.shift();
-  renderLog();
-}
-function ensureFareState(){
-  if(!state) return;
-  if(!state.fare) state.fare = JSON.parse(JSON.stringify(DEFAULT_FARE));
-  Object.keys(DEFAULT_FARE).forEach(k=>{ if(state.fare[k]===undefined) state.fare[k]=DEFAULT_FARE[k]; });
-  if(state._lastBaseFare===undefined) state._lastBaseFare = state.fare.baseFare;
-}
+function fmtMoney(v){ if(Math.abs(v)>=1e8) return '¥'+(v/1e8).toFixed(2)+'亿'; if(Math.abs(v)>=1e4) return '¥'+(v/1e4).toFixed(1)+'万'; return '¥'+Math.round(v).toLocaleString(); }
+function toast(msg, type){ const box = document.getElementById('toast'); const el = document.createElement('div'); el.className = 'toast-item '+(type||'ok'); el.textContent = msg; box.appendChild(el); setTimeout(()=>el.remove(), 3200); }
+function log(text){ if(!state) return; state.log.push({day:state.day, text}); if(state.log.length>200) state.log.shift(); renderLog(); }
+function ensureFareState(){ if(!state) return; if(!state.fare) state.fare = JSON.parse(JSON.stringify(DEFAULT_FARE)); Object.keys(DEFAULT_FARE).forEach(k=>{ if(state.fare[k]===undefined) state.fare[k]=DEFAULT_FARE[k]; }); if(state._lastBaseFare===undefined) state._lastBaseFare = state.fare.baseFare; }
 
-/* ========== 启动与导航 ========== */
+function scrollMainTop(){ const m = document.getElementById('mainScroll'); if(m) m.scrollTop = 0; }
+function scrollMainTo(el){ if(!el) return; const m = document.getElementById('mainScroll'); if(!m) return; const top = el.offsetTop - 12; m.scrollTo({top:Math.max(0, top), behavior:'auto'}); }
+
 function start(mode){
   state = newState(mode);
+  currentLine = null; currentEditBus = null;
   document.getElementById('setup').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
   initUI();
+  nav('overview', document.querySelector('.sidebar button[data-tab="overview"]'));
   renderAll();
-  renderFarePanel();
   toast('已开始：'+modeName(mode));
 }
 function initUI(){
-  syncDepotSelects();
   const box = document.getElementById('batchCfgBox');
   if(box && !box.dataset.init){
     let html = `<div class="batch-row"><div><label>目标品牌</label><select id="bBrand"><option value="all">全部品牌</option>${[...new Set(MODELS.map(m=>m.brand))].map(b=>`<option>${b}</option>`).join('')}</select></div><div><label>应用范围</label><select id="batchScope"><option value="all">全部车辆</option></select></div></div><div class="batch-row" style="margin-top:8px">`;
@@ -797,19 +738,13 @@ function initUI(){
   renderChargerAlloc();
   renderPurchaseList();
   if(window.L && !window._mapInited){
-    try{
-      const map = L.map('osmMap').setView([27.30,105.29], 12);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
-      window._mapInited = true;
-    }catch(e){}
+    try{ const map = L.map('osmMap').setView([27.30,105.29], 12); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map); window._mapInited = true; }catch(e){}
   }
 }
-function syncDepotSelects(){
-  if(!state) return;
-  const bd = document.getElementById('buyDepot');
-  if(bd) bd.innerHTML = state.depots.map(d=>`<option>${d.name}</option>`).join('');
-}
 function nav(tab, btn){
+  currentTab = tab;
+  if(tab !== 'lines'){ currentLine = null; }
+  if(tab !== 'fleet'){ currentEditBus = null; }
   document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
   const el = document.getElementById(tab);
   if(el) el.classList.remove('hidden');
@@ -817,33 +752,25 @@ function nav(tab, btn){
   if(btn) btn.classList.add('active');
   renderAll();
   if(tab==='fare') renderFarePanel();
+  if(tab==='lines'){ renderPlan(); renderLines(); renderTimetableEditor(); }
+  if(tab==='fleet'){ renderFleet(); closeConfigBox(); }
+  scrollMainTop();
   if(window.innerWidth<=900 || document.body.classList.contains('portrait')) closeSidebar();
 }
-function toggleSidebar(){
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebarMask').classList.toggle('show');
-}
-function closeSidebar(){
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sidebarMask').classList.remove('show');
-}
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarMask').classList.toggle('show'); }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarMask').classList.remove('show'); }
 function toggleTheme(){ document.body.classList.toggle('dark'); }
 function toggleSound(){ toast('音效已切换'); }
-function toggleOrientation(){
-  const isPortrait = document.body.classList.toggle('portrait');
-  document.body.classList.toggle('landscape', !isPortrait);
-  document.getElementById('orientBtn').textContent = isPortrait ? '🖥 横屏' : '📱 竖屏';
-  toast(isPortrait ? '已切换竖屏模式' : '已切换横屏模式');
-}
+function toggleOrientation(){ const isPortrait = document.body.classList.toggle('portrait'); document.body.classList.toggle('landscape', !isPortrait); document.getElementById('orientBtn').textContent = isPortrait ? '🖥 横屏' : '📱 竖屏'; toast(isPortrait ? '已切换竖屏模式' : '已切换横屏模式'); }
 
-/* ========== 更换模式 ========== */
 function openSwitchMode(){
+  document.querySelectorAll('.modal-overlay').forEach(x=>x.remove());
   const d = document.createElement('div');
   d.className = 'modal-overlay';
   d.innerHTML = `<div class="modal-box">
     <h3>🔁 更换经营模式</h3>
     <p>更换模式将退出当前公司。请选择原公司的处置方式：</p>
-    <div class="notice warn">方式一：<b>移交毕节交运</b>（原公司资产、线路、车辆、债务全部移交给毕节交运集团，声誉记录保留）。</div>
+    <div class="notice warn">方式一：<b>移交毕节交运</b>（原公司资产、线路、车辆、债务全部移交给毕节交运集团）。</div>
     <div class="notice danger">方式二：<b>破产清算</b>（原公司进行破产清算，资金归零、债务清理，重新开始）。</div>
     <div class="modal-actions">
       <button onclick="this.closest('.modal-overlay').remove()">取消</button>
@@ -859,17 +786,17 @@ function confirmSwitchMode(way){
   const oldName = modeName(state.mode);
   if(way==='transfer') toast(`原公司（${oldName}）已移交毕节交运`);
   else toast(`原公司（${oldName}）已破产清算`,'err');
-  state = null;
+  state = null; currentLine = null; currentEditBus = null;
   try{ localStorage.removeItem('bijie_bus_auto'); }catch(e){}
   if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
   document.getElementById('game').classList.add('hidden');
   document.getElementById('setup').classList.remove('hidden');
   const box = document.getElementById('autoSaveBox');
   if(box) box.style.display = 'none';
+  scrollMainTop();
   toast('请重新选择模式');
 }
 
-/* ========== 渲染 ========== */
 function renderAll(){
   if(!state) return;
   ensureFareState();
@@ -932,8 +859,8 @@ function renderOverview(){
     <div class="mini">自动挂车<b>${state.autoOps?'每日执行':'—'}</b></div>
     <div class="mini">自动投保<b>${state.autoOps?'每日执行':'—'}</b></div>`;
 }
+function setAutoOps(v){ if(!state) return; state.autoOps = !!v; renderOverview(); toast(state.autoOps?'已开启全自动运营':'已关闭全自动运营'); }
 
-/* ========== 公交车采购界面 ========== */
 function renderPurchaseList(){
   const box = document.getElementById('buyList');
   if(!box || !state) return;
@@ -960,6 +887,7 @@ function renderPurchaseList(){
 }
 function openBuyModal(modelIdx){
   if(!state) return;
+  document.querySelectorAll('.modal-overlay').forEach(x=>x.remove());
   const m = MODELS[modelIdx];
   const defaultDepot = state.depots[0]?.name||'';
   const d = document.createElement('div');
@@ -981,28 +909,20 @@ function openBuyModal(modelIdx){
   </div>`;
   document.body.appendChild(d);
 }
-function updateBuyPay(modelIdx){
-  const m = MODELS[modelIdx];
-  const cnt = Math.max(1, parseInt(document.getElementById('pmCount').value,10)||1);
-  const pay = m.price * cnt;
-  document.getElementById('pmPay').textContent = fmtMoney(pay);
-}
+function updateBuyPay(modelIdx){ const m = MODELS[modelIdx]; const cnt = Math.max(1, parseInt(document.getElementById('pmCount').value,10)||1); document.getElementById('pmPay').textContent = fmtMoney(m.price*cnt); }
 function confirmPurchase(modelIdx){
   const m = MODELS[modelIdx];
-  const cnt = Math.max(1, parseInt(document.getElementById('pmCount').value,10)||1);
-  const depot = document.getElementById('pmDepot').value;
-  const pay = m.price * cnt;
-  if(state.money < pay){
-    toast('资金不足，需支付 '+fmtMoney(pay),'err');
-    return;
-  }
+  const cntEl = document.getElementById('pmCount');
+  const depotEl = document.getElementById('pmDepot');
+  if(!cntEl || !depotEl) return;
+  const cnt = Math.max(1, parseInt(cntEl.value,10)||1);
+  const depot = depotEl.value;
+  const pay = m.price*cnt;
+  if(state.money < pay){ toast('资金不足，需支付 '+fmtMoney(pay),'err'); return; }
   state.money -= pay;
   for(let i=0;i<cnt;i++){
     const id = (state.vehicles.reduce((a,v)=>Math.max(a,v.id),0)) + 1;
-    state.vehicles.push({
-      id, plate:genPlate(m.fuel, id), modelIdx, brand:m.brand, cap:m.cap,
-      line:null, depot, parts:{}, durability:99, age:0, insured:false, quality:0, equip:0
-    });
+    state.vehicles.push({id, plate:genPlate(m.fuel, id), modelIdx, brand:m.brand, cap:m.cap, line:null, depot, parts:{}, durability:99, age:0, insured:false, quality:0, equip:0});
   }
   document.querySelectorAll('.modal-overlay').forEach(x=>x.remove());
   toast(`已采购 ${cnt} 台 ${m.name}，支付 ${fmtMoney(pay)}`);
@@ -1010,26 +930,13 @@ function confirmPurchase(modelIdx){
   renderAll();
 }
 
-/* ========== 票价设置面板渲染与逻辑 ========== */
-function calcLineKm(L){
-  const kmMap = {'常规线路':18,'乡区班':26,'城区微循环':8,'快速巴士':22,'定制公交':15};
-  return kmMap[L.cls] || 18;
-}
+function calcLineKm(L){ const kmMap = {'常规线路':18,'乡区班':26,'城区微循环':8,'快速巴士':22,'定制公交':15}; return kmMap[L.cls] || 18; }
 function calcAvgFareForLine(L, fare){
   const f = fare || state.fare || DEFAULT_FARE;
   const km = calcLineKm(L);
   let base = f.baseFare;
-  if (f.mode === 'distance') {
-    const extra = Math.max(0, Math.ceil((km - f.segmentUnitKm) / f.segmentUnitKm)) * f.segmentKm;
-    base = f.segmentStart + extra;
-  }
-  const avg =
-    base * f.cashRatio +
-    base * f.cardDiscount * f.cardRatio +
-    base * f.studentDiscount * f.studentRatio +
-    base * (f.freeSenior ? 0 : f.seniorDiscount) * f.seniorRatio +
-    base * f.scanDiscount * f.scanRatio;
-  return avg;
+  if (f.mode === 'distance') { const extra = Math.max(0, Math.ceil((km - f.segmentUnitKm) / f.segmentUnitKm)) * f.segmentKm; base = f.segmentStart + extra; }
+  return base * f.cashRatio + base * f.cardDiscount * f.cardRatio + base * f.studentDiscount * f.studentRatio + base * (f.freeSenior ? 0 : f.seniorDiscount) * f.seniorRatio + base * f.scanDiscount * f.scanRatio;
 }
 function calcLineFareInfo(){
   ensureFareState();
@@ -1054,61 +961,27 @@ function renderFarePanel(){
   const f = state.fare;
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
   const chk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
-  set('fareBase', f.baseFare);
-  set('fareMode', f.mode);
-  set('fareSegStart', f.segmentStart);
-  set('fareSegUnit', f.segmentKm);
-  set('fareSegKm', f.segmentUnitKm);
-  set('fareCardDiscount', f.cardDiscount);
-  set('fareStudentDiscount', f.studentDiscount);
-  set('fareSeniorDiscount', f.seniorDiscount);
-  set('fareScanDiscount', f.scanDiscount);
-  set('fareCardRatio', f.cardRatio);
-  set('fareStudentRatio', f.studentRatio);
-  set('fareSeniorRatio', f.seniorRatio);
-  set('fareScanRatio', f.scanRatio);
-  set('fareCashRatio', f.cashRatio);
+  set('fareBase', f.baseFare); set('fareMode', f.mode); set('fareSegStart', f.segmentStart); set('fareSegUnit', f.segmentKm); set('fareSegKm', f.segmentUnitKm);
+  set('fareCardDiscount', f.cardDiscount); set('fareStudentDiscount', f.studentDiscount); set('fareSeniorDiscount', f.seniorDiscount); set('fareScanDiscount', f.scanDiscount);
+  set('fareCardRatio', f.cardRatio); set('fareStudentRatio', f.studentRatio); set('fareSeniorRatio', f.seniorRatio); set('fareScanRatio', f.scanRatio); set('fareCashRatio', f.cashRatio);
   set('fareElasticity', f.elasticity);
-  chk('fareFreeSenior', f.freeSenior);
-  chk('fareFreeChild', f.freeChild);
-  chk('fareFreeMilitary', f.freeMilitary);
+  chk('fareFreeSenior', f.freeSenior); chk('fareFreeChild', f.freeChild); chk('fareFreeMilitary', f.freeMilitary);
   const distBox = document.getElementById('fareDistanceBox');
   if (distBox) distBox.style.display = f.mode === 'distance' ? 'block' : 'none';
-
   const sum = document.getElementById('fareSummary');
-  if (sum) {
-    sum.innerHTML = `<b>当前票价：</b>${f.mode === 'flat' ? '一票制 ¥' + f.baseFare.toFixed(2) : '分段计价 起步 ¥' + f.segmentStart.toFixed(2) + ' / 每' + f.segmentUnitKm + 'km +¥' + f.segmentKm.toFixed(2)}<br>
-      <b>状态：</b>${f.publicNotice ? '已公示（次日生效）' : '未公示'}`;
-  }
-
+  if (sum) sum.innerHTML = `<b>当前票价：</b>${f.mode === 'flat' ? '一票制 ¥' + f.baseFare.toFixed(2) : '分段计价 起步 ¥' + f.segmentStart.toFixed(2) + ' / 每' + f.segmentUnitKm + 'km +¥' + f.segmentKm.toFixed(2)}<br><b>状态：</b>${f.publicNotice ? '已公示（次日生效）' : '未公示'}`;
   const tbody = document.getElementById('fareLineBody');
   if (tbody) {
     const rows = calcLineFareInfo();
-    tbody.innerHTML = rows.map(r=>`
-      <tr>
-        <td><b>${r.L.id}</b></td>
-        <td>${r.L.cls}</td>
-        <td>${r.L.vehicles.length} 台</td>
-        <td>${r.capSum} 人</td>
-        <td>${f.mode === 'flat' ? '一票制' : '分段'}</td>
-        <td>¥${r.avgFare.toFixed(2)}</td>
-        <td>${r.flow} 人次</td>
-        <td>¥${r.income.toLocaleString()}</td>
-      </tr>`).join('');
+    tbody.innerHTML = rows.map(r=>`<tr><td><b>${r.L.id}</b></td><td>${r.L.cls}</td><td>${r.L.vehicles.length} 台</td><td>${r.capSum} 人</td><td>${f.mode === 'flat' ? '一票制' : '分段'}</td><td>¥${r.avgFare.toFixed(2)}</td><td>${r.flow} 人次</td><td>¥${r.income.toLocaleString()}</td></tr>`).join('');
   }
-
   const est = document.getElementById('fareEstimate');
   if (est) {
     const rows = calcLineFareInfo();
     const totalIncome = rows.reduce((a,r)=>a+r.income,0);
     const totalFlow = rows.reduce((a,r)=>a+r.flow,0);
     const avg = totalFlow ? (totalIncome/totalFlow) : 0;
-    est.innerHTML = `<div class="mini-grid">
-      <div class="mini">预计日总客流<b>${totalFlow.toLocaleString()} 人次</b></div>
-      <div class="mini">预计日总收入<b>¥${totalIncome.toLocaleString()}</b></div>
-      <div class="mini">加权客单价<b>¥${avg.toFixed(2)}</b></div>
-      <div class="mini">公示状态<b>${f.publicNotice?'已公示':'未公示'}</b></div>
-    </div>`;
+    est.innerHTML = `<div class="mini-grid"><div class="mini">预计日总客流<b>${totalFlow.toLocaleString()} 人次</b></div><div class="mini">预计日总收入<b>¥${totalIncome.toLocaleString()}</b></div><div class="mini">加权客单价<b>¥${avg.toFixed(2)}</b></div><div class="mini">公示状态<b>${f.publicNotice?'已公示':'未公示'}</b></div></div>`;
   }
 }
 window.farePatch = {
@@ -1132,70 +1005,30 @@ window.farePatch = {
     const scanR = parseFloat(document.getElementById('fareScanRatio').value);
     const cashR = parseFloat(document.getElementById('fareCashRatio').value);
     const elas = parseFloat(document.getElementById('fareElasticity').value);
-
     const ratioSum = (cardR||0)+(stuR||0)+(senR||0)+(scanR||0)+(cashR||0);
-    if (Math.abs(ratioSum - 1) > 0.02) {
-      return toast('各人群占比之和需等于 1（当前 ' + ratioSum.toFixed(2) + '）', 'err');
-    }
+    if (Math.abs(ratioSum - 1) > 0.02) return toast('各人群占比之和需等于 1（当前 ' + ratioSum.toFixed(2) + '）', 'err');
     if ([cardD,stuD,senD,scanD].some(v=>isNaN(v)||v<0||v>1)) return toast('折扣需在 0~1 之间', 'err');
-
-    f.baseFare = base;
-    f.mode = mode;
-    f.segmentStart = segStart;
-    f.segmentKm = segKm;
-    f.segmentUnitKm = segUnitKm;
-    f.cardDiscount = cardD;
-    f.studentDiscount = stuD;
-    f.seniorDiscount = senD;
-    f.scanDiscount = scanD;
-    f.cardRatio = cardR;
-    f.studentRatio = stuR;
-    f.seniorRatio = senR;
-    f.scanRatio = scanR;
-    f.cashRatio = cashR;
+    f.baseFare = base; f.mode = mode; f.segmentStart = segStart; f.segmentKm = segKm; f.segmentUnitKm = segUnitKm;
+    f.cardDiscount = cardD; f.studentDiscount = stuD; f.seniorDiscount = senD; f.scanDiscount = scanD;
+    f.cardRatio = cardR; f.studentRatio = stuR; f.seniorRatio = senR; f.scanRatio = scanR; f.cashRatio = cashR;
     f.elasticity = isNaN(elas)?0.25:elas;
     f.freeSenior = document.getElementById('fareFreeSenior').checked;
     f.freeChild = document.getElementById('fareFreeChild').checked;
     f.freeMilitary = document.getElementById('fareFreeMilitary').checked;
-    f.publicNotice = true;
-    f.lastChangeDay = state.day;
-
+    f.publicNotice = true; f.lastChangeDay = state.day;
     const oldBase = state._lastBaseFare || 2;
-    if (base > oldBase + 0.3) {
-      state.sat = Math.max(0, state.sat - 2);
-      state.rep = Math.max(0, state.rep - 1);
-      toast('票价上涨，满意度 -2，声誉 -1');
-    } else if (base < oldBase - 0.3) {
-      state.sat = Math.min(100, state.sat + 1);
-    }
+    if (base > oldBase + 0.3) { state.sat = Math.max(0, state.sat - 2); state.rep = Math.max(0, state.rep - 1); toast('票价上涨，满意度 -2，声誉 -1'); }
+    else if (base < oldBase - 0.3) { state.sat = Math.min(100, state.sat + 1); }
     state._lastBaseFare = base;
-
     log('票价策略已公示：' + (mode==='flat' ? `一票制 ¥${base.toFixed(2)}` : `分段计价 起步¥${segStart}/每${segUnitKm}km+¥${segKm}`));
     toast('票价已保存并公示，次日生效');
     renderAll();
   },
-  resetDefault: function(){
-    if (!state) return;
-    state.fare = JSON.parse(JSON.stringify(DEFAULT_FARE));
-    state._lastBaseFare = DEFAULT_FARE.baseFare;
-    renderFarePanel();
-    renderAll();
-    toast('已恢复默认票价');
-  }
+  resetDefault: function(){ if (!state) return; state.fare = JSON.parse(JSON.stringify(DEFAULT_FARE)); state._lastBaseFare = DEFAULT_FARE.baseFare; renderFarePanel(); renderAll(); toast('已恢复默认票价'); }
 };
-document.addEventListener('change', function(e){
-  if (e.target && e.target.id === 'fareMode') {
-    const box = document.getElementById('fareDistanceBox');
-    if (box) box.style.display = e.target.value === 'distance' ? 'block' : 'none';
-  }
-});
+document.addEventListener('change', function(e){ if (e.target && e.target.id === 'fareMode') { const box = document.getElementById('fareDistanceBox'); if (box) box.style.display = e.target.value === 'distance' ? 'block' : 'none'; } });
 
-/* ========== 其他渲染 ========== */
-function renderLog(){
-  const box = document.getElementById('logBox');
-  if(!box || !state) return;
-  box.innerHTML = state.log.slice().reverse().map(l=>`<p>• 第${l.day}天：${l.text}</p>`).join('');
-}
+function renderLog(){ const box = document.getElementById('logBox'); if(!box || !state) return; box.innerHTML = state.log.slice().reverse().map(l=>`<p>• 第${l.day}天：${l.text}</p>`).join(''); }
 function renderFleet(){
   const tbody = document.getElementById('fleetBody');
   if(!tbody || !state) return;
@@ -1232,8 +1065,12 @@ function renderFleet(){
     </tr>`;
   }).join('');
   document.getElementById('fleetPager').innerHTML = `<button ${fleetPage<=0?'disabled':''} onclick="fleetPage--;renderFleet()">上一页</button><span>第 ${fleetPage+1} / ${pages} 页（${list.length}台）</span><button ${fleetPage>=pages-1?'disabled':''} onclick="fleetPage++;renderFleet()">下一页</button>`;
+  if(currentEditBus){ const v = state.vehicles.find(x=>x.id===currentEditBus); if(!v) currentEditBus = null; }
 }
 function applyFleetFilter(){ renderFleet(); }
+
+function closeLinePlanner(){ currentLine = null; renderLines(); renderPlan(); renderTimetableEditor(); toast('已关闭线路配车'); scrollMainTop(); }
+function closeConfigBox(){ currentEditBus = null; const box = document.getElementById('configBox'); if(box) box.innerHTML = '<p class="muted">点击上方车辆档案中的「配置」按钮打开单车配置。</p>'; }
 
 function renderLines(){
   const tbody = document.getElementById('lineBody');
@@ -1259,23 +1096,36 @@ function renderLines(){
   document.getElementById('planOn').textContent = on+' 台';
   document.getElementById('planIdle').textContent = idle+' 台';
   document.getElementById('planPend').textContent = pend+' 台';
-  if(currentLine){
+  const curInfo = document.getElementById('curLineInfo');
+  if(currentLine && state.lines[currentLine]){
     const L = state.lines[currentLine];
-    document.getElementById('curLineInfo').innerHTML = `<b>${currentLine}</b> ｜ 实配 ${L.vehicles.length} 台 ｜ 计划 ${L.plan==null?'—':L.plan} 台 ｜ ${L.cls}`;
+    if(curInfo) curInfo.innerHTML = `<b>${currentLine}</b> ｜ 实配 ${L.vehicles.length} 台 ｜ 计划 ${L.plan==null?'—':L.plan} 台 ｜ ${L.cls}`;
+  } else {
+    if(curInfo) curInfo.textContent = '未选择';
   }
 }
 function openLinePlanner(id){
+  if(!state || !state.lines[id]) return;
   currentLine = id;
   const L = state.lines[id];
   document.getElementById('planTotalInput').value = L.plan!=null? L.plan : Math.max(1, L.vehicles.length);
   renderPlan();
   renderLines();
-  document.getElementById('linePlannerCard').scrollIntoView({behavior:'smooth'});
+  scrollMainTo(document.getElementById('linePlannerCard'));
 }
 function renderPlan(){
-  if(!currentLine || !state || !state.lines[currentLine]) return;
-  const L = state.lines[currentLine];
+  if(!state) return;
   const step2 = document.getElementById('planStep2');
+  if(!step2) return;
+  if(!currentLine || !state.lines[currentLine]){
+    step2.classList.add('disabled');
+    step2.innerHTML = `<div class="plan-step-title"><span class="step-no">2</span>选择车型构成 <span class="muted" style="font-weight:400">（各车型目标台数合计必须等于总数）</span></div><p class="muted" style="margin:0">请先在线路清单点击某条线路的「配车」按钮。</p>`;
+    const badge = document.getElementById('planTotalBadge'); if(badge) badge.textContent = '未选择线路';
+    const lr = document.getElementById('planLineReal'); if(lr) lr.textContent = '0';
+    const i2 = document.getElementById('planIdle2'); if(i2) i2.textContent = state.vehicles.filter(v=>!v.line).length;
+    return;
+  }
+  const L = state.lines[currentLine];
   if(L.plan==null){
     step2.classList.add('disabled');
     step2.innerHTML = `<div class="plan-step-title"><span class="step-no">2</span>选择车型构成 <span class="muted" style="font-weight:400">（各车型目标台数合计必须等于总数）</span></div><p class="muted" style="margin:0">请先在上一步输入总配车数并点击“确定总数”。</p>`;
@@ -1299,7 +1149,7 @@ function renderPlan(){
   document.getElementById('planIdle2').textContent = state.vehicles.filter(v=>!v.line).length;
 }
 function setPlanTotal(){
-  if(!currentLine) return toast('请先选择线路','err');
+  if(!currentLine || !state.lines[currentLine]) return toast('请先点击某条线路的「配车」','err');
   const v = parseInt(document.getElementById('planTotalInput').value,10);
   if(!v || v<1) return toast('请输入有效台数','err');
   const L = state.lines[currentLine];
@@ -1309,13 +1159,14 @@ function setPlanTotal(){
   renderPlan();
 }
 function onMixInput(modelIdx, val){
+  if(!currentLine || !state.lines[currentLine]) return;
   const L = state.lines[currentLine];
   L.mix = L.mix || {};
   L.mix[modelIdx] = Math.max(0, parseInt(val,10)||0);
   renderPlan();
 }
 function commitPlan(){
-  if(!currentLine) return;
+  if(!currentLine || !state.lines[currentLine]) return toast('请先选择线路','err');
   const L = state.lines[currentLine];
   const sum = Object.values(L.mix||{}).reduce((a,b)=>a+b,0);
   if(sum!==L.plan) return toast('车型台数合计必须等于总数','err');
@@ -1344,6 +1195,7 @@ function commitPlan(){
   renderAll();
 }
 function autoAssignVehicles(){
+  if(!state) return;
   let totalAssigned = 0;
   Object.values(state.lines).forEach(L=>{
     const need = L.plan!=null? L.plan : Math.max(1, Math.round(L.cap/60));
@@ -1364,6 +1216,7 @@ function autoAssignVehicles(){
   renderAll();
 }
 function autoConfigVehicle(v){
+  if(!v) return;
   v.parts = v.parts || {};
   PART_KEYS.forEach(k=>{
     if(!v.parts[k]){
@@ -1373,72 +1226,60 @@ function autoConfigVehicle(v){
   });
   recalcVehicle(v);
 }
-function recalcVehicle(v){
-  let q = 0, eq = 0;
-  Object.values(v.parts||{}).forEach(p=>{
-    q += TIER_SCORE[p.tier]||1;
-    eq++;
-  });
-  v.quality = q;
-  v.equip = eq;
-}
-function autoConfigAll(){
-  if(!state) return;
-  state.vehicles.forEach(v=>autoConfigVehicle(v));
-  toast('已自动配齐全部车辆零件');
-  log('自动配齐全部车辆零件。');
-  renderAll();
-}
+function recalcVehicle(v){ if(!v) return; let q=0, eq=0; Object.values(v.parts||{}).forEach(p=>{ q += TIER_SCORE[p.tier]||1; eq++; }); v.quality=q; v.equip=eq; }
+function autoConfigAll(){ if(!state) return; state.vehicles.forEach(v=>autoConfigVehicle(v)); toast('已自动配齐全部车辆零件'); log('自动配齐全部车辆零件。'); renderAll(); }
 function autoConfigLineFromPick(){
-  if(!currentLine) return toast('请先选择线路','err');
+  if(!currentLine || !state.lines[currentLine]) return toast('请先选择线路','err');
   const L = state.lines[currentLine];
-  L.vehicles.forEach(id=>{
-    const v = state.vehicles.find(x=>x.id===id);
-    if(v) autoConfigVehicle(v);
-  });
+  L.vehicles.forEach(id=>{ const v = state.vehicles.find(x=>x.id===id); if(v) autoConfigVehicle(v); });
   toast('已自动配置该线零件');
   log(`自动配置线路 ${currentLine} 零件。`);
   renderAll();
 }
 function clearLine(){
-  if(!currentLine) return toast('请先选择线路','err');
+  if(!currentLine || !state.lines[currentLine]) return toast('请先选择线路','err');
   const L = state.lines[currentLine];
-  L.vehicles.forEach(id=>{
-    const v = state.vehicles.find(x=>x.id===id);
-    if(v) v.line = null;
-  });
+  L.vehicles.forEach(id=>{ const v = state.vehicles.find(x=>x.id===id); if(v) v.line = null; });
   L.vehicles = [];
   toast('已清空该线实车');
   renderAll();
 }
 function addLine(){
-  const id = document.getElementById('newLine').value.trim();
+  const el = document.getElementById('newLine');
+  if(!el) return;
+  const id = el.value.trim();
   if(!id) return toast('请输入线路编号','err');
   if(state.lines[id]) return toast('线路已存在','err');
   state.lines[id] = {id, cls:'常规线路', cap:1200, plan:null, mix:{}, vehicles:[], timetable:null, adminId:null, revenue:0, route:'待核实'};
-  document.getElementById('newLine').value = '';
+  el.value = '';
   toast('已创建线路 '+id);
   renderAll();
 }
 function editLine(id){
+  if(!state.lines[id]) return;
   const L = state.lines[id];
   const r = prompt('线路 '+id+' 走向：', L.route||'待核实');
   if(r!==null){ L.route = r; renderLines(); }
 }
 function editTimetable(id){
+  if(!state || !state.lines[id]) return;
   currentLine = id;
   renderTimetableEditor();
+  scrollMainTo(document.getElementById('ttBox'));
 }
 function renderTimetableEditor(){
   const box = document.getElementById('ttBox');
-  if(!box) return;
-  if(!currentLine){ box.innerHTML = '<p class="muted">请先在线路清单点击「时间表」选择线路。</p>'; return; }
+  if(!box || !state) return;
+  if(!currentLine || !state.lines[currentLine]){ box.innerHTML = '<p class="muted">请先在线路清单点击「时间表」选择线路。</p>'; return; }
   const L = state.lines[currentLine];
   const tt = L.timetable || {mode:'regular', morning:[], offpeak:[], evening:[]};
   box.innerHTML = `
     <div class="tt-box">
-      <h3>线路 ${currentLine} 时间表</h3>
-      <div class="tt-grid">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">线路 ${currentLine} 时间表</h3>
+        <button class="small" onclick="closeTimetableEditor()">✕ 关闭时间表</button>
+      </div>
+      <div class="tt-grid" style="margin-top:8px">
         <div><label>模式</label><select id="ttMode" onchange="onTTMode()">
           <option value="regular" ${tt.mode==='regular'?'selected':''}>常规（全天统一班次）</option>
           <option value="peak" ${tt.mode==='peak'?'selected':''}>早晚高峰（三段）</option>
@@ -1456,21 +1297,21 @@ function renderTimetableEditor(){
       <p class="muted">常规模式全天同一班次；早晚高峰模式按早/平/晚三段分别发车。</p>
     </div>`;
 }
-function onTTMode(){
-  const m = document.getElementById('ttMode').value;
-  document.getElementById('ttPeakBox').style.display = m==='peak'?'block':'none';
-}
+function closeTimetableEditor(){ currentLine = null; renderTimetableEditor(); renderPlan(); renderLines(); toast('已关闭时间表编辑'); scrollMainTop(); }
+function onTTMode(){ const el = document.getElementById('ttMode'); if(!el) return; const m = el.value; const box = document.getElementById('ttPeakBox'); if(box) box.style.display = m==='peak'?'block':'none'; }
 function saveTimetable(){
-  if(!currentLine) return;
+  if(!currentLine || !state.lines[currentLine]) return toast('请先选择线路','err');
   const L = state.lines[currentLine];
-  const mode = document.getElementById('ttMode').value;
+  const modeEl = document.getElementById('ttMode');
+  if(!modeEl) return;
+  const mode = modeEl.value;
   const parse = s=>s.split(',').map(x=>x.trim()).filter(Boolean);
   const tt = {mode};
-  if(mode==='regular') tt.regular = parse(document.getElementById('ttRegular').value);
+  if(mode==='regular') tt.regular = parse(document.getElementById('ttRegular')?.value||'');
   else {
-    tt.morning = parse(document.getElementById('ttMorning').value);
-    tt.offpeak = parse(document.getElementById('ttOffpeak').value);
-    tt.evening = parse(document.getElementById('ttEvening').value);
+    tt.morning = parse(document.getElementById('ttMorning')?.value||'');
+    tt.offpeak = parse(document.getElementById('ttOffpeak')?.value||'');
+    tt.evening = parse(document.getElementById('ttEvening')?.value||'');
   }
   L.timetable = tt;
   toast('时间表已保存');
@@ -1486,7 +1327,7 @@ function applyTimetableTemplate(){
     renderLines();
   }catch(e){ toast('模板格式错误','err'); }
 }
-function clearLineSearch(){ lineSearch=''; document.getElementById('lineSearchBox').value=''; renderLines(); }
+function clearLineSearch(){ lineSearch=''; const box = document.getElementById('lineSearchBox'); if(box) box.value=''; renderLines(); }
 
 function renderDrivers(){
   const tbody = document.getElementById('driverBody');
@@ -1498,7 +1339,7 @@ function renderDrivers(){
   document.getElementById('drvSufficient').textContent = state.drivers.length>=need?'充足':'不足';
   document.getElementById('drvSufficient').className = state.drivers.length>=need?'green':'red';
   tbody.innerHTML = state.drivers.slice(0,200).map(d=>{
-    const salary = DRIVER_MODES[d.mode]||d.baseSalary||4500;
+    const salary = DRIVER_MODES[d.mode]||d.baseSalary||DRIVER_MODES['半班'];
     return `<tr>
       <td>${d.name}</td><td>${d.level}${d.level==='金牌'?'<span class="badge">★</span>':''}</td>
       <td><select onchange="changeDriverMode(${d.id},this.value)">${Object.keys(DRIVER_MODES).map(m=>`<option ${d.mode===m?'selected':''}>${m}</option>`).join('')}</select></td>
@@ -1507,61 +1348,51 @@ function renderDrivers(){
     </tr>`;
   }).join('');
 }
-function changeDriverMode(id, mode){
-  const d = state.drivers.find(x=>x.id===id);
-  if(!d) return;
-  d.mode = mode;
-  d.baseSalary = DRIVER_MODES[mode];
-  renderDrivers();
-}
+function changeDriverMode(id, mode){ const d = state.drivers.find(x=>x.id===id); if(!d) return; d.mode = mode; d.baseSalary = DRIVER_MODES[mode]; renderDrivers(); }
 function hireDrivers(){
   if(!state) return;
   const n = 10;
   for(let i=0;i<n;i++){
-    state.drivers.push({
-      id:Date.now()+i, name:'司机'+(state.drivers.length+i+1), level:'新手',
-      mode:'通班', satisfaction:70, line:null, years:1, baseSalary:DRIVER_MODES['通班']
-    });
+    state.drivers.push({id:Date.now()+i, name:'司机'+(state.drivers.length+i+1), level:'新手', mode:'半班', satisfaction:70, line:null, years:1, baseSalary:DRIVER_MODES['半班']});
   }
-  toast('已雇佣 '+n+' 名司机');
-  log('雇佣 '+n+' 名司机。');
+  toast('已雇佣 '+n+' 名司机（新手 / 半班）');
+  log('雇佣 '+n+' 名司机（半班）。');
   renderDrivers();
 }
-function fireDrivers(){
-  if(state.drivers.length<=0) return toast('没有司机可解雇','err');
-  state.drivers.pop();
-  toast('已解雇 1 名司机');
-  renderDrivers();
+function batchHireDrivers(){
+  if(!state) return;
+  const el = document.getElementById('batchHireCount');
+  if(!el) return;
+  let n = parseInt(el.value,10);
+  if(isNaN(n)||n<1) return toast('请输入有效人数','err');
+  if(n>200) n = 200;
+  const baseId = Date.now();
+  for(let i=0;i<n;i++){
+    state.drivers.push({id:baseId+i, name:'新司机'+(state.drivers.length+i+1), level:'新手', mode:'半班', satisfaction:70, line:null, years:1, baseSalary:DRIVER_MODES['半班']});
+  }
+  toast(`批量招聘 ${n} 名新手司机（半班）`);
+  log(`批量招聘 ${n} 名新手司机，初始模式半班。`);
+  renderAll();
 }
-function setCommission(){
-  const v = prompt('提成比例（%）：', Math.round(state.commissionRate*100));
-  if(v===null) return;
-  const n = parseFloat(v);
-  if(isNaN(n)||n<0||n>30) return toast('请输入 0～30 之间的比例','err');
-  state.commissionRate = n/100;
-  toast('提成比例已设为 '+n+'%');
-  renderDrivers();
+function batchSetDriverMode(){
+  if(!state) return;
+  const scopeEl = document.getElementById('batchModeScope');
+  const modeEl = document.getElementById('batchModeSelect');
+  if(!scopeEl || !modeEl) return;
+  const scope = scopeEl.value;
+  const mode = modeEl.value;
+  let list = state.drivers.slice();
+  if(scope!=='all') list = list.filter(d=>d.level===scope);
+  if(!list.length) return toast('没有符合条件的司机','err');
+  list.forEach(d=>{ d.mode = mode; d.baseSalary = DRIVER_MODES[mode]; });
+  toast(`已为 ${list.length} 名司机批量设置：${mode}`);
+  log(`批量设置 ${list.length} 名司机为「${mode}」。`);
+  renderAll();
 }
-function trainDriver(id){
-  const d = state.drivers.find(x=>x.id===id);
-  if(!d) return;
-  d.satisfaction = Math.min(100, d.satisfaction+5);
-  if(d.level==='新手' && d.years>=3) d.level='熟练';
-  else if(d.level==='熟练' && d.years>=6) d.level='金牌';
-  d.years++;
-  toast(d.name+' 培训完成，满意度+5');
-  renderDrivers();
-}
-function assignDriver(id){
-  const d = state.drivers.find(x=>x.id===id);
-  if(!d) return;
-  const lineId = prompt('派到线路：', d.line||'');
-  if(lineId===null) return;
-  if(lineId && !state.lines[lineId]) return toast('线路不存在','err');
-  d.line = lineId||null;
-  toast(d.name+' 已派到 '+(lineId||'待分配'));
-  renderDrivers();
-}
+function fireDrivers(){ if(state.drivers.length<=0) return toast('没有司机可解雇','err'); state.drivers.pop(); toast('已解雇 1 名司机'); renderDrivers(); }
+function setCommission(){ const v = prompt('提成比例（%）：', Math.round(state.commissionRate*100)); if(v===null) return; const n = parseFloat(v); if(isNaN(n)||n<0||n>30) return toast('请输入 0～30 之间的比例','err'); state.commissionRate = n/100; toast('提成比例已设为 '+n+'%'); renderDrivers(); }
+function trainDriver(id){ const d = state.drivers.find(x=>x.id===id); if(!d) return; d.satisfaction = Math.min(100, d.satisfaction+5); if(d.level==='新手' && d.years>=3) d.level='熟练'; else if(d.level==='熟练' && d.years>=6) d.level='金牌'; d.years++; toast(d.name+' 培训完成，满意度+5'); renderDrivers(); }
+function assignDriver(id){ const d = state.drivers.find(x=>x.id===id); if(!d) return; const lineId = prompt('派到线路：', d.line||''); if(lineId===null) return; if(lineId && !state.lines[lineId]) return toast('线路不存在','err'); d.line = lineId||null; toast(d.name+' 已派到 '+(lineId||'待分配')); renderDrivers(); }
 
 function renderManagers(){
   const tbody = document.getElementById('managerBody');
@@ -1572,33 +1403,9 @@ function renderManagers(){
     <td><button class="small" onclick="assignManager(${m.id})">派线</button> <button class="small" onclick="trainManager(${m.id})">培训</button></td>
   </tr>`).join('');
 }
-function hireManager(){
-  const years = 1+Math.floor(Math.random()*8);
-  state.managers.push({id:Date.now(), name:'管理员'+(state.managers.length+1), level:years>=6?'资深':years>=3?'中级':'初级', years, line:null, salary:adminSalary(years)});
-  toast('已招聘管理员');
-  renderManagers();
-}
-function assignManager(id){
-  const m = state.managers.find(x=>x.id===id);
-  if(!m) return;
-  const lineId = prompt('派到线路：', m.line||'');
-  if(lineId===null) return;
-  if(lineId && !state.lines[lineId]) return toast('线路不存在','err');
-  Object.values(state.lines).forEach(L=>{ if(L.adminId===id) L.adminId=null; });
-  m.line = lineId||null;
-  if(lineId) state.lines[lineId].adminId = id;
-  toast('管理员已派到 '+(lineId||'待分配'));
-  renderManagers(); renderLines();
-}
-function trainManager(id){
-  const m = state.managers.find(x=>x.id===id);
-  if(!m) return;
-  m.years++;
-  m.salary = adminSalary(m.years);
-  if(m.years>=6) m.level='资深'; else if(m.years>=3) m.level='中级';
-  toast('管理员培训完成，工龄+1');
-  renderManagers();
-}
+function hireManager(){ const years = 1+Math.floor(Math.random()*8); state.managers.push({id:Date.now(), name:'管理员'+(state.managers.length+1), level:years>=6?'资深':years>=3?'中级':'初级', years, line:null, salary:adminSalary(years)}); toast('已招聘管理员'); renderManagers(); }
+function assignManager(id){ const m = state.managers.find(x=>x.id===id); if(!m) return; const lineId = prompt('派到线路：', m.line||''); if(lineId===null) return; if(lineId && !state.lines[lineId]) return toast('线路不存在','err'); Object.values(state.lines).forEach(L=>{ if(L.adminId===id) L.adminId=null; }); m.line = lineId||null; if(lineId) state.lines[lineId].adminId = id; toast('管理员已派到 '+(lineId||'待分配')); renderManagers(); renderLines(); }
+function trainManager(id){ const m = state.managers.find(x=>x.id===id); if(!m) return; m.years++; m.salary = adminSalary(m.years); if(m.years>=6) m.level='资深'; else if(m.years>=3) m.level='中级'; toast('管理员培训完成，工龄+1'); renderManagers(); }
 
 function renderDepots(){
   const grid = document.getElementById('depotGrid');
@@ -1616,20 +1423,13 @@ function buildDepot(){
   state.money -= cost;
   state.depots.push({id:'D'+(state.depots.length+1), name, capacity:200, builtDay:state.day});
   state.chargers.alloc[name] = {big:0, small:0};
-  syncDepotSelects();
   renderChargerAlloc();
   toast('已新建停保场：'+name+'（花费 ¥5,000 万）');
   log(`新建停保场「${name}」，花费 ¥5,000 万。`);
   renderAll();
 }
-function rebalanceDepots(){
-  const n = state.depots.length;
-  state.vehicles.forEach((v,i)=>{ v.depot = state.depots[i%n].name; });
-  toast('停保场已均衡调整');
-  renderAll();
-}
+function rebalanceDepots(){ const n = state.depots.length; state.vehicles.forEach((v,i)=>{ v.depot = state.depots[i%n].name; }); toast('停保场已均衡调整'); renderAll(); }
 
-/* ========== 充电站 ========== */
 function renderCharging(){
   if(!state) return;
   document.getElementById('chgBig').textContent = state.chargers.big;
@@ -1645,39 +1445,12 @@ function renderChargerAlloc(){
     return `<div class="mini"><b>${d.name}</b>大车桩 <input type="number" min="0" value="${a.big}" onchange="setChargerAlloc('${d.name}','big',this.value)"> 小车桩 <input type="number" min="0" value="${a.small}" onchange="setChargerAlloc('${d.name}','small',this.value)"></div>`;
   }).join('');
 }
-function setChargerAlloc(depot, type, val){
-  state.chargers.alloc[depot] = state.chargers.alloc[depot] || {big:0, small:0};
-  state.chargers.alloc[depot][type] = Math.max(0, parseInt(val,10)||0);
-  renderChargerAlloc();
-}
-function applyChargePrice(){
-  const v = parseFloat(document.getElementById('chgPriceInput').value);
-  if(isNaN(v)||v<0) return toast('请输入有效电价','err');
-  state.chargers.price = v;
-  toast('电价已设为 ¥'+v.toFixed(2)+'/度');
-  renderCharging();
-}
-function applyRealPrice(){
-  const v = parseFloat(document.getElementById('chgRealScheme').value);
-  state.chargers.price = v;
-  document.getElementById('chgPriceInput').value = v.toFixed(2);
-  toast('已应用真实电价方案：¥'+v.toFixed(2)+'/度');
-  renderCharging();
-}
+function setChargerAlloc(depot, type, val){ state.chargers.alloc[depot] = state.chargers.alloc[depot] || {big:0, small:0}; state.chargers.alloc[depot][type] = Math.max(0, parseInt(val,10)||0); renderChargerAlloc(); }
+function applyChargePrice(){ const v = parseFloat(document.getElementById('chgPriceInput').value); if(isNaN(v)||v<0) return toast('请输入有效电价','err'); state.chargers.price = v; toast('电价已设为 ¥'+v.toFixed(2)+'/度'); renderCharging(); }
+function applyRealPrice(){ const v = parseFloat(document.getElementById('chgRealScheme').value); state.chargers.price = v; document.getElementById('chgPriceInput').value = v.toFixed(2); toast('已应用真实电价方案：¥'+v.toFixed(2)+'/度'); renderCharging(); }
 
-/* ========== 出租车 ========== */
-const TAXI_MODELS = {
-  '大众':['桑塔纳'],
-  '比亚迪':['E3','秦plus'],
-  '红旗':['E-QM5']
-};
-function syncTaxiModels(){
-  const brandEl = document.getElementById('taxiBrand');
-  if(!brandEl) return;
-  const brand = brandEl.value;
-  const sel = document.getElementById('taxiModel');
-  sel.innerHTML = (TAXI_MODELS[brand]||[]).map(m=>`<option>${m}</option>`).join('');
-}
+const TAXI_MODELS = {'大众':['桑塔纳'],'比亚迪':['E3','秦plus'],'红旗':['E-QM5']};
+function syncTaxiModels(){ const brandEl = document.getElementById('taxiBrand'); if(!brandEl) return; const brand = brandEl.value; const sel = document.getElementById('taxiModel'); if(sel) sel.innerHTML = (TAXI_MODELS[brand]||[]).map(m=>`<option>${m}</option>`).join(''); }
 function renderTaxi(){
   const tbody = document.getElementById('taxiBody');
   if(!tbody || !state) return;
@@ -1701,57 +1474,16 @@ function buyTaxi(){
   const cost = price*count;
   if(state.money < cost) return toast('资金不足','err');
   state.money -= cost;
-  for(let i=0;i<count;i++){
-    const id = state.taxis.length+1;
-    state.taxis.push({
-      id, brand, model, plate:'贵F·T'+String(1000+id).padStart(4,'0'),
-      leased:false, leaseEnd:null
-    });
-  }
+  for(let i=0;i<count;i++){ const id = state.taxis.length+1; state.taxis.push({id, brand, model, plate:'贵F·T'+String(1000+id).padStart(4,'0'), leased:false, leaseEnd:null}); }
   toast(`已购买 ${count} 台 ${brand}${model} 出租车`);
   log(`购买 ${count} 台 ${brand}${model} 出租车，花费 ${fmtMoney(cost)}。`);
   renderAll();
 }
-function toggleTaxiLease(id){
-  const t = state.taxis.find(x=>x.id===id);
-  if(!t) return;
-  t.leased = !t.leased;
-  if(t.leased){
-    t.leaseEnd = state.day + 365;
-    state.money += 5200;
-    toast('已外包，收入 ¥5,200/年');
-  } else {
-    t.leaseEnd = null;
-    toast('已退包');
-  }
-  renderTaxi();
-}
-function leaseAllTaxi(){
-  let n = 0;
-  state.taxis.forEach(t=>{
-    if(!t.leased){ t.leased = true; t.leaseEnd = state.day+365; state.money += 5200; n++; }
-  });
-  toast('已外包 '+n+' 台出租车');
-  renderTaxi(); renderTop();
-}
-function renewTaxi(){
-  let n = 0;
-  state.taxis.forEach(t=>{
-    if(t.leased && t.leaseEnd && t.leaseEnd<=state.day+30){ t.leaseEnd = state.day+365; state.money += 5200; n++; }
-  });
-  toast('已续约 '+n+' 台出租车');
-  renderTaxi(); renderTop();
-}
-function renewTaxiOne(id){
-  const t = state.taxis.find(x=>x.id===id);
-  if(!t || !t.leased) return toast('该车未外包','err');
-  t.leaseEnd = state.day+365;
-  state.money += 5200;
-  toast('续约成功，收入 ¥5,200');
-  renderTaxi(); renderTop();
-}
+function toggleTaxiLease(id){ const t = state.taxis.find(x=>x.id===id); if(!t) return; t.leased = !t.leased; if(t.leased){ t.leaseEnd = state.day + 365; state.money += 5200; toast('已外包，收入 ¥5,200/年'); } else { t.leaseEnd = null; toast('已退包'); } renderTaxi(); }
+function leaseAllTaxi(){ let n = 0; state.taxis.forEach(t=>{ if(!t.leased){ t.leased = true; t.leaseEnd = state.day+365; state.money += 5200; n++; } }); toast('已外包 '+n+' 台出租车'); renderTaxi(); renderTop(); }
+function renewTaxi(){ let n = 0; state.taxis.forEach(t=>{ if(t.leased && t.leaseEnd && t.leaseEnd<=state.day+30){ t.leaseEnd = state.day+365; state.money += 5200; n++; } }); toast('已续约 '+n+' 台出租车'); renderTaxi(); renderTop(); }
+function renewTaxiOne(id){ const t = state.taxis.find(x=>x.id===id); if(!t || !t.leased) return toast('该车未外包','err'); t.leaseEnd = state.day+365; state.money += 5200; toast('续约成功，收入 ¥5,200'); renderTaxi(); renderTop(); }
 
-/* ========== 银行贷款 ========== */
 function renderLoan(){
   const list = document.getElementById('loanList');
   if(!list || !state) return;
@@ -1775,10 +1507,7 @@ function applyLoan(){
   const term = parseInt(document.getElementById('loanTerm').value,10);
   if(!amount || amount<1000000) return toast('贷款金额至少 100 万','err');
   const rate = 0.06 + (100-Math.min(100,state.rep))/100*0.06;
-  state.loans.push({
-    id:state.loans.length+1, amount, remain:amount, rate,
-    dueDay:state.day+term, status:'正常'
-  });
+  state.loans.push({id:state.loans.length+1, amount, remain:amount, rate, dueDay:state.day+term, status:'正常'});
   state.money += amount;
   toast('贷款成功：'+fmtMoney(amount));
   log(`申请贷款 ${fmtMoney(amount)}，期限 ${term} 天，年化 ${(rate*100).toFixed(1)}%。`);
@@ -1788,36 +1517,18 @@ function repayLoan(id){
   const l = state.loans.find(x=>x.id===id);
   if(!l || l.status==='已还清') return;
   if(state.money < l.remain) return toast('资金不足','err');
-  state.money -= l.remain;
-  l.remain = 0; l.status = '已还清';
-  toast('贷款已还清');
-  log(`还清贷款 #${id}。`);
-  renderAll();
+  state.money -= l.remain; l.remain = 0; l.status = '已还清';
+  toast('贷款已还清'); log(`还清贷款 #${id}。`); renderAll();
 }
 function processLoansDaily(){
-  state.loans.forEach(l=>{
-    if(l.status==='已还清') return;
-    if(state.day > l.dueDay){
-      l.status = '逾期';
-      l.remain *= 1.0005;
-    }
-  });
+  state.loans.forEach(l=>{ if(l.status==='已还清') return; if(state.day > l.dueDay){ l.status = '逾期'; l.remain *= 1.0005; } });
   const overdue = state.loans.filter(l=>l.status==='逾期' && l.remain>0);
-  if(overdue.length){
-    state.courtDay++;
-    if(state.courtDay>30) state.courtStage = 2;
-    else if(state.courtStage<1) state.courtStage = 1;
-    if(state.courtStage===2 && state.courtDay>60){
-      bankrupt();
-    }
-  } else {
-    state.courtDay = 0; state.courtStage = 0;
-  }
+  if(overdue.length){ state.courtDay++; if(state.courtDay>30) state.courtStage = 2; else if(state.courtStage<1) state.courtStage = 1; if(state.courtStage===2 && state.courtDay>60) bankrupt(); }
+  else { state.courtDay = 0; state.courtStage = 0; }
 }
 function bankrupt(){
   if(state.bankrupt) return;
-  state.bankrupt = true;
-  state.money = 0;
+  state.bankrupt = true; state.money = 0;
   log('公司因贷款逾期被法院起诉，进入破产清算。');
   toast('公司已破产清算','err');
   renderAll();
@@ -1828,7 +1539,6 @@ function bankrupt(){
   ov.prepend(banner);
 }
 
-/* ========== 其他面板 ========== */
 function renderReport(){
   const box = document.getElementById('reportBox');
   if(!box || !state) return;
@@ -1854,35 +1564,32 @@ function renderAchieve(){
   ];
   box.innerHTML = list.map(x=>`<div class="achieve-item ${x[1]?'done':''}">${x[1]?'✅':'⬜'} ${x[0]}</div>`).join('');
 }
-function insureAll(){
-  let n = 0;
-  state.vehicles.forEach(v=>{
-    if(!v.insured){ v.insured = true; state.money -= 2000; n++; }
-  });
-  toast('已投保 '+n+' 台');
-  renderAll();
-}
+function insureAll(){ let n = 0; state.vehicles.forEach(v=>{ if(!v.insured){ v.insured = true; state.money -= 2000; n++; } }); toast('已投保 '+n+' 台'); renderAll(); }
 
-/* ========== 退役/配置 ========== */
 function sell(id){
   const v = state.vehicles.find(x=>x.id===id);
   if(!v) return;
-  if(v.line){
-    const L = state.lines[v.line];
-    if(L) L.vehicles = L.vehicles.filter(x=>x!==id);
-  }
+  if(v.line){ const L = state.lines[v.line]; if(L) L.vehicles = L.vehicles.filter(x=>x!==id); }
   state.vehicles = state.vehicles.filter(x=>x.id!==id);
   state.money += MODELS[v.modelIdx].price*0.3;
+  if(currentEditBus===id) closeConfigBox();
   toast('车辆 #'+id+' 已退役，回收 30% 车价');
   log(`退役车辆 #${id}。`);
   renderAll();
 }
 function configure(id){
+  if(!state) return;
   const v = state.vehicles.find(x=>x.id===id);
   if(!v) return;
   currentEditBus = id;
   const box = document.getElementById('configBox');
-  box.innerHTML = `<div class="batch-box"><h3>车辆 #${id}（${MODELS[v.modelIdx].name}）</h3><div class="cfg-grid">`+
+  if(!box) return;
+  box.innerHTML = `<div class="batch-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0">车辆 #${id}（${MODELS[v.modelIdx].name}）</h3>
+      <button class="small" onclick="closeConfigBox()">✕ 关闭配置</button>
+    </div>
+    <div class="cfg-grid">`+
     PART_KEYS.map(k=>{
       const cur = v.parts[k];
       return `<div class="cfg-item"><label>${k}</label><select onchange="setPart(${id},'${k}',this.value)">
@@ -1890,7 +1597,7 @@ function configure(id){
         ${PARTS[k].map(p=>`<option value="${p[0]}|${p[1]}|${p[2]}" ${cur && cur.brand===p[0]?'selected':''}>${p[0]} · ${p[1]} · ${fmtMoney(p[2])}</option>`).join('')}
       </select></div>`;
     }).join('')+`</div><div class="actions"><button class="primary" onclick="autoConfigVehicleById(${id})">自动配齐</button></div></div>`;
-  box.scrollIntoView({behavior:'smooth'});
+  scrollMainTo(box);
 }
 function setPart(id, key, val){
   const v = state.vehicles.find(x=>x.id===id);
@@ -1901,69 +1608,34 @@ function setPart(id, key, val){
   recalcVehicle(v);
   renderAll();
 }
-function autoConfigVehicleById(id){
-  const v = state.vehicles.find(x=>x.id===id);
-  if(v){ autoConfigVehicle(v); toast('已自动配齐'); renderAll(); }
-}
+function autoConfigVehicleById(id){ const v = state.vehicles.find(x=>x.id===id); if(v){ autoConfigVehicle(v); toast('已自动配齐'); renderAll(); } }
 function batchApply(){
-  const brand = document.getElementById('bBrand').value;
+  const brandEl = document.getElementById('bBrand'); if(!brandEl) return;
+  const brand = brandEl.value;
   let list = state.vehicles.slice();
   if(brand!=='all') list = list.filter(v=>v.brand===brand);
   const selections = {};
-  PART_KEYS.forEach(k=>{
-    const el = document.getElementById('b_'+k);
-    if(el && el.value) selections[k] = el.value;
-  });
+  PART_KEYS.forEach(k=>{ const el = document.getElementById('b_'+k); if(el && el.value) selections[k] = el.value; });
   let cost = 0;
-  list.forEach(v=>{
-    Object.keys(selections).forEach(k=>{
-      const [br, tier, price] = selections[k].split('|');
-      v.parts[k] = {brand:br, tier, price:parseInt(price,10)};
-      cost += parseInt(price,10);
-    });
-    recalcVehicle(v);
-  });
+  list.forEach(v=>{ Object.keys(selections).forEach(k=>{ const [br, tier, price] = selections[k].split('|'); v.parts[k] = {brand:br, tier, price:parseInt(price,10)}; cost += parseInt(price,10); }); recalcVehicle(v); });
   state.money -= cost;
   toast(`批量配置完成，共花费 ${fmtMoney(cost)}`);
   log(`批量配置 ${list.length} 台车辆，花费 ${fmtMoney(cost)}。`);
   renderAll();
 }
-function batchRetireFiltered(){
-  const ids = state.vehicles.map(v=>v.id);
-  ids.forEach(id=>sell(id));
-}
-function batchRepair(){
-  state.vehicles.forEach(v=>{ v.durability = 99; });
-  state.money -= state.vehicles.length*500;
-  toast('已批量大修');
-  renderAll();
-}
-function batchChangeDepot(){
-  const depot = prompt('目标停保场：', state.depots[0].name);
-  if(!depot) return;
-  state.vehicles.forEach(v=>v.depot = depot);
-  toast('已批量调整停保场');
-  renderAll();
-}
-function batchScrapOld(){
-  const old = state.vehicles.filter(v=>v.age>120);
-  old.forEach(v=>sell(v.id));
-  toast('已报废 '+old.length+' 台超龄车');
-  renderAll();
-}
+function batchRetireFiltered(){ const ids = state.vehicles.map(v=>v.id); ids.forEach(id=>sell(id)); }
+function batchRepair(){ state.vehicles.forEach(v=>{ v.durability = 99; }); state.money -= state.vehicles.length*500; toast('已批量大修'); renderAll(); }
+function batchChangeDepot(){ const depot = prompt('目标停保场：', state.depots[0].name); if(!depot) return; state.vehicles.forEach(v=>v.depot = depot); toast('已批量调整停保场'); renderAll(); }
+function batchScrapOld(){ const old = state.vehicles.filter(v=>v.age>120); old.forEach(v=>sell(v.id)); toast('已报废 '+old.length+' 台超龄车'); renderAll(); }
 
-/* ========== 日结算 ========== */
-function toggleAuto(){
-  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; toast('已停止自动结算'); }
-  else { autoTimer = setInterval(()=>{ if(state) nextDay(); }, 3000); toast('已开启自动结算（每3秒）'); }
-}
+function toggleAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer=null; toast('已停止自动结算'); } else { autoTimer = setInterval(()=>{ if(state) nextDay(); }, 3000); toast('已开启自动结算（每3秒）'); } }
 function nextDay(){
   if(!state || state.bankrupt) return;
   undoStack.push(JSON.stringify(state));
   if(undoStack.length>20) undoStack.shift();
   state.day++;
   if(state.autoOps) runAutoOps();
-  const totalDriversSalary = state.drivers.reduce((a,d)=>a+(DRIVER_MODES[d.mode]||4500),0)/30;
+  const totalDriversSalary = state.drivers.reduce((a,d)=>a+(DRIVER_MODES[d.mode]||DRIVER_MODES['半班']),0)/30;
   const lineRevenue = calcLineRevenue();
   const totalRevenue = lineRevenue.total;
   const commission = totalRevenue*state.commissionRate;
@@ -1974,10 +1646,7 @@ function nextDay(){
   const loanInterest = state.loans.filter(l=>l.status!=='已还清').reduce((a,l)=>a+l.remain*l.rate/365,0);
   const net = totalRevenue + taxiIncome - totalDriversSalary - commission - adminSalaryDaily - maint - chargeCost - loanInterest;
   state.money += net;
-  state.vehicles.forEach(v=>{
-    v.age++;
-    if(v.line) v.durability = Math.max(60, v.durability - (Math.random()<0.05?1:0));
-  });
+  state.vehicles.forEach(v=>{ v.age++; if(v.line) v.durability = Math.max(60, v.durability - (Math.random()<0.05?1:0)); });
   processLoansDaily();
   log(`第${state.day}天结算：收入 ${fmtMoney(totalRevenue+taxiIncome)}，司机 ${fmtMoney(totalDriversSalary+commission)}，维护 ${fmtMoney(maint)}，充电 ${fmtMoney(chargeCost)}，净结余 ${fmtMoney(net)}。`);
   try{ localStorage.setItem('bijie_bus_auto', JSON.stringify(state)); }catch(e){}
@@ -1989,9 +1658,7 @@ function runAutoOps(){
   autoAssignVehicles();
   let insured = 0;
   state.vehicles.forEach(v=>{ if(!v.insured){ v.insured = true; insured++; } });
-  Object.values(state.lines).forEach(L=>{
-    if(!L.timetable) L.timetable = {mode:'peak', morning:['06:30'], offpeak:['09:00'], evening:['17:30']};
-  });
+  Object.values(state.lines).forEach(L=>{ if(!L.timetable) L.timetable = {mode:'peak', morning:['06:30'], offpeak:['09:00'], evening:['17:30']}; });
   log(`自动运营：配齐零件、自动挂车、投保 ${insured} 台、生成时间表。`);
 }
 function calcLineRevenue(){
@@ -2013,59 +1680,44 @@ function calcLineRevenue(){
   });
   return {total};
 }
-function undoLast(){
-  if(!undoStack.length) return toast('没有可撤销的操作','err');
-  state = JSON.parse(undoStack.pop());
-  ensureFareState();
-  renderAll();
-  toast('已撤销上一步');
-}
+function undoLast(){ if(!undoStack.length) return toast('没有可撤销的操作','err'); state = JSON.parse(undoStack.pop()); currentLine = null; currentEditBus = null; ensureFareState(); renderAll(); toast('已撤销上一步'); }
 
-/* ========== 存档 ========== */
-function saveGame(type){
-  try{ localStorage.setItem('bijie_bus_auto', JSON.stringify(state)); toast('存档已保存'); }catch(e){ toast('保存失败','err'); }
-}
-function loadGame(type){
+function saveGame(){ try{ localStorage.setItem('bijie_bus_auto', JSON.stringify(state)); toast('存档已保存'); }catch(e){ toast('保存失败','err'); } }
+function loadGame(){
   try{
     const raw = localStorage.getItem('bijie_bus_auto');
     if(!raw) return toast('没有存档','err');
     state = JSON.parse(raw);
     if(state.maxFleet!==99999999) state.maxFleet = 99999999;
+    currentLine = null; currentEditBus = null;
     ensureFareState();
     document.getElementById('setup').classList.add('hidden');
     document.getElementById('game').classList.remove('hidden');
     initUI();
+    nav('overview', document.querySelector('.sidebar button[data-tab="overview"]'));
     renderAll();
     toast('存档读取成功');
   }catch(e){ toast('读取失败','err'); }
 }
-function resetGame(){
-  if(!confirm('确定删除存档并重开？')) return;
-  localStorage.removeItem('bijie_bus_auto');
-  location.reload();
-}
+function resetGame(){ if(!confirm('确定删除存档并重开？')) return; localStorage.removeItem('bijie_bus_auto'); location.reload(); }
 function exportCSV(){
   const rows = [['编号','车牌','车型','线路','停保场','装备','品质','耐久','车龄']];
   state.vehicles.forEach(v=>rows.push([v.id,v.plate,MODELS[v.modelIdx].name,v.line||'待分配',v.depot,v.equip,v.quality,v.durability,v.age]));
   const csv = rows.map(r=>r.join(',')).join('\n');
   const blob = new Blob([csv],{type:'text/csv'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'bijie_fleet.csv';
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bijie_fleet.csv'; a.click();
   toast('CSV 已导出');
 }
 function exportHTML(){ toast('已触发导出（当前页面可另存为 HTML）'); }
 function showTour(){
-  const d = document.createElement('div');
-  d.className = 'tour-overlay';
+  const d = document.createElement('div'); d.className = 'tour-overlay';
   d.innerHTML = `<div class="tour-box"><h2>❓ 新手引导</h2>
     <p>1. 到左侧「🚌 公交车采购」纵向浏览全部车型，点击右侧「购买」输入数量并确认支付（预览图位于 images/车型型号.jpg）。</p>
-    <p>2. 到「车辆车库」用「⚙ 自动配齐全部」补齐 14 类零件。</p>
+    <p>2. 到「车辆车库」用「⚙ 自动配齐全部」补齐 14 类零件（所有车型零件全通用）。</p>
     <p>3. 到「线路与排班」选择线路 → 确定总配车数 → 选择车型构成 → 一次性落车；或直接点「🚌 自动分配车辆」。</p>
     <p>4. 到「💰 票价设置」调整一票制/分段计价、人群折扣与占比，保存并公示后按新票价结算。</p>
     <p>5. 时间表分「常规」与「早晚高峰」两种模式。</p>
-    <p>6. 「司机管理」采用七种上班模式（月薪+提成），「线路管理员」月薪 2700～5600。</p>
+    <p>6. 「司机管理」新手初始半班，支持批量招聘和批量设置上班模式；「线路管理员」月薪 2700～5600。</p>
     <p>7. 「停保场」可新建（约 5000 万），「充电站管理」用特来电 240kW 超充桩（大车桩 510、小车桩 190）。</p>
     <p>8. 「出租车管理」为承包制，每台 5200 元/年。「银行贷款」逾期将进入催收→起诉→破产清算。</p>
     <p>9. 顶栏「🔁 换模式」可将原公司移交毕节交运或破产清算后重新选择模式；所有模式均不限车辆上限。</p>
@@ -2073,19 +1725,14 @@ function showTour(){
   document.body.appendChild(d);
 }
 function showShortcuts(){
-  const d = document.createElement('div');
-  d.className = 'tour-overlay';
+  const d = document.createElement('div'); d.className = 'tour-overlay';
   d.innerHTML = `<div class="tour-box"><h2>⌨ 快捷键</h2>
-    <p>▶ 结算：结束当日并结算运营</p>
-    <p>↩ 撤销：撤销上一步操作</p>
-    <p>💾 保存 / 📂 读取：自动存档</p>
-    <p>🔁 换模式：移交毕节交运或破产清算后重选模式</p>
-    <p>📱 横竖切换：切换顶栏布局</p>
+    <p>▶ 结算：结束当日并结算运营</p><p>↩ 撤销：撤销上一步操作</p><p>💾 保存 / 📂 读取：自动存档</p>
+    <p>🔁 换模式：移交毕节交运或破产清算后重选模式</p><p>📱 横竖切换：切换顶栏布局</p>
     <button class="primary" onclick="this.closest('.tour-overlay').remove()">关闭</button></div>`;
   document.body.appendChild(d);
 }
 
-/* ========== 初始化 ========== */
 window.addEventListener('DOMContentLoaded', ()=>{
   if(window.innerWidth>window.innerHeight) document.body.classList.add('landscape');
   else document.body.classList.add('portrait');
@@ -2093,12 +1740,8 @@ window.addEventListener('DOMContentLoaded', ()=>{
   try{
     const raw = localStorage.getItem('bijie_bus_auto');
     const box = document.getElementById('autoSaveBox');
-    if(raw && box){
-      const s = JSON.parse(raw);
-      box.querySelector('p').textContent = `📁 检测到自动存档（${modeName(s.mode)}，第${s.day}天，余额${fmtMoney(s.money)}）`;
-    } else if(box){
-      box.style.display = 'none';
-    }
+    if(raw && box){ const s = JSON.parse(raw); box.querySelector('p').textContent = `📁 检测到自动存档（${modeName(s.mode)}，第${s.day}天，余额${fmtMoney(s.money)}）`; }
+    else if(box){ box.style.display = 'none'; }
   }catch(e){}
 });
 </script>
